@@ -71,6 +71,24 @@ public class MainController extends BaseController {
     private Button openButton;
 
     @FXML
+    private Menu menuFile;
+
+    @FXML
+    private Menu menuConfig;
+
+    @FXML
+    private Menu menuReg;
+
+    @FXML
+    private Menu menuTools;
+
+    @FXML
+    private Menu menuLanguage;
+
+    @FXML
+    private Menu menuHelp;
+
+    @FXML
     private MenuItem menuItemJsonFormatter;
 
     @FXML
@@ -196,8 +214,54 @@ public class MainController extends BaseController {
         if (menuItemExampleException2 != null)
             menuItemExampleException2.setGraphic(Icons.create("bug", 16));
 
+        // Language menu (filled by framework).
+        initializeLanguageMenu(menuLanguage);
+        applyTexts();
+
         // Star field
         new StarField(mainPane, starPane, toolBarShift);
+	}
+
+	/**
+	 * Re-apply localized texts after a runtime language switch.
+	 */
+	@Override
+	protected void languageChanged() {
+		applyTexts();
+		if (getMenuItemClearAllRecent() != null)
+			getMenuItemClearAllRecent().setText(Helper.getTranslatedText(getApp(), "menu.Clear"));
+		rebuildRecentList();
+	}
+
+	/**
+	 * Applies translated texts to static FXML controls.
+	 */
+	private void applyTexts() {
+		menuFile.setText(Helper.getTranslatedText(getApp(), "menu.File"));
+		menuConfig.setText(Helper.getTranslatedText(getApp(), "menu.Config"));
+		menuReg.setText(Helper.getTranslatedText(getApp(), "menu.Reg"));
+		menuTools.setText(Helper.getTranslatedText(getApp(), "Tools"));
+		menuHelp.setText(Helper.getTranslatedText(getApp(), "menu.Help"));
+		menuLanguage.setText(Helper.getTranslatedText(getApp(), "menu.Language"));
+
+		menuItemOpen.setText(Helper.getTranslatedText(getApp(), "menu.Open"));
+		menuItemRecent.setText(Helper.getTranslatedText(getApp(), "menu.Recent"));
+		menuItemQuit.setText(Helper.getTranslatedText(getApp(), "menu.Quit"));
+		menuItemRemove.setText(Helper.getTranslatedText(getApp(), "menu.Remove"));
+		menuItemRegister.setText(Helper.getTranslatedText(getApp(), "menu.Register"));
+		menuItemAbout.setText(Helper.getTranslatedText(getApp(), "menu.About"));
+
+		menuItemJsonFormatter.setText(Helper.getTranslatedText(getApp(), "Tools.jsonFormatter"));
+		menuItemConfirmAlert.setText(Helper.getTranslatedText(getApp(), "Tools.confirmAlert"));
+		menuItemInfoAlert.setText(Helper.getTranslatedText(getApp(), "Tools.infoAlert"));
+		menuItemWarningAlert.setText(Helper.getTranslatedText(getApp(), "Tools.warningAlert"));
+		menuItemErrorAlert.setText(Helper.getTranslatedText(getApp(), "Tools.errorAlert"));
+		menuItemErrorException.setText(Helper.getTranslatedText(getApp(), "Tools.exceptionAlert1"));
+		menuItemExampleException.setText(Helper.getTranslatedText(getApp(), "Tools.exceptionAlert2"));
+		menuItemExampleException2.setText(Helper.getTranslatedText(getApp(), "Tools.exceptionAlert3"));
+
+		openButton.setText(Helper.getTranslatedText(getApp(), "button.Open"));
+		status0.setText(Helper.getTranslatedText(getApp(), "base.status0"));
 	}
 	
 	/**

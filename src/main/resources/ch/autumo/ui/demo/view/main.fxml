@@ -25,7 +25,7 @@
          <children>
             <MenuBar fx:id="menuBar" layoutX="1.0" maxWidth="1.7976931348623157E308" prefHeight="125.0" prefWidth="1080.0" styleClass="menu-bar" AnchorPane.bottomAnchor="9.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
               <menus>
-                <Menu mnemonicParsing="false" styleClass="menu" text="%menu.File">
+                <Menu fx:id="menuFile" mnemonicParsing="false" styleClass="menu" text="%menu.File">
                   <items>
                     <MenuItem fx:id="menuItemOpen" mnemonicParsing="false" onAction="#open" styleClass="menu" text="%menu.Open">
                       <accelerator>
@@ -41,7 +41,7 @@
                     </MenuItem>
                   </items>
                 </Menu>
-                  <Menu mnemonicParsing="false" text="%menu.Config">
+                  <Menu fx:id="menuConfig" mnemonicParsing="false" styleClass="menu" text="%menu.Config">
                     <items>
                       <MenuItem fx:id="menuItemRemove" mnemonicParsing="false" onAction="#removeApp" styleClass="menu" text="%menu.Remove">
                            <accelerator>
@@ -49,7 +49,7 @@
                            </accelerator></MenuItem>
                     </items>
                   </Menu>
-                  <Menu mnemonicParsing="false" text="%menu.Reg">
+                  <Menu fx:id="menuReg" mnemonicParsing="false" styleClass="menu" text="%menu.Reg">
                      <items>
                         <MenuItem fx:id="menuItemRegister" mnemonicParsing="false" onAction="#register" styleClass="menu" text="%menu.Register">
                            <accelerator>
@@ -58,7 +58,7 @@
                         </MenuItem>
                      </items>
                   </Menu>
-                <Menu mnemonicParsing="false" styleClass="menu" text="%Tools">
+                <Menu fx:id="menuTools" mnemonicParsing="false" styleClass="menu" text="%Tools">
                     <items>
                         <MenuItem fx:id="menuItemJsonFormatter" mnemonicParsing="false" onAction="#openJsonFormatter" styleClass="menu" text="%Tools.jsonFormatter" />
                         <SeparatorMenuItem mnemonicParsing="false" />
@@ -71,7 +71,8 @@
                         <MenuItem fx:id="menuItemExampleException2" mnemonicParsing="false" onAction="#openExampleException2" styleClass="menu" text="%Tools.exceptionAlert3" />
                     </items>
                 </Menu>
-                <Menu mnemonicParsing="false" styleClass="menu" text="%menu.Help">
+                <Menu fx:id="menuLanguage" mnemonicParsing="false" styleClass="menu" text="%menu.Language"/>
+                <Menu fx:id="menuHelp" mnemonicParsing="false" styleClass="menu" text="%menu.Help">
                   <items>
                     <MenuItem fx:id="menuItemAbout" mnemonicParsing="false" onAction="#about" styleClass="menu" text="%menu.About">
                       <accelerator>
